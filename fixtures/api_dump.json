@@ -1,0 +1,39 @@
+{
+  "vendor": "Lumen",
+  "products": [
+    {
+      "title": "Halden Floor Lamp",
+      "brand": "Lumen",
+      "cat": "lighting",
+      "dimensions": { "w": "40cm", "d": "40cm", "h": "155cm" },
+      "materials": ["brass", "linen"],
+      "price": { "amount": 335, "currency": "USD" },
+      "leadTimeDays": 21,
+      "inventory": "in_stock",
+      "style": "warm brass reading lamp with linen shade",
+      "note": "Price updated this quarter; spec sheet may show old price."
+    },
+    {
+      "title": "Corra Pendant",
+      "brand": "Lumen",
+      "cat": "lighting",
+      "dimensions": { "w": "35cm", "d": "35cm", "h": "45cm" },
+      "materials": ["glass", "brass"],
+      "price": { "amount": 410, "currency": "USD" },
+      "leadTimeDays": 40,
+      "inventory": "made_to_order",
+      "style": "sculptural glass pendant"
+    },
+    {
+      "title": "Orbit Table Lamp",
+      "brand": "Lumen",
+      "cat": "lighting",
+      "dimensions": { "w": "25cm", "d": "25cm", "h": "48cm" },
+      "materials": ["ceramic"],
+      "price": { "amount": 180, "currency": "USD" },
+      "leadTimeDays": null,
+      "inventory": "in_stock",
+      "style": "matte ceramic accent lamp"
+    }
+  ]
+}

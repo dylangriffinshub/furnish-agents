@@ -1,0 +1,6 @@
+name,brand,category,width,depth,height,materials,price,currency,lead_time_days,stock,style_descriptor
+Aalto Two-Seat Sofa,Nordic House,sofa,180cm,88cm,82cm,"boucle, oak",1899,USD,42,in_stock,warm minimalist scandinavian boucle
+Marlow Lounge Chair,Nordic House,chair,72cm,78cm,74cm,"leather, walnut",649,USD,28,in_stock,mid-century leather lounge
+Ptolemy Coffee Table,Stonework,table,120cm,60cm,38cm,"travertine, brass",980,USD,35,in_stock,organic modern stone table
+Halden Floor Lamp,Lumen,lighting,40cm,40cm,155cm,"brass, linen",320,USD,21,in_stock,warm brass reading lamp
+Senja Wool Rug,Weftco,rug,240cm,170cm,2cm,"wool",540,USD,30,in_stock,neutral textured wool rug

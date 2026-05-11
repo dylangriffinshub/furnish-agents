@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>furnish-agents</title>
+    <style>
+      :root { --bg:#f7f5f0; --card:#fff; --ink:#2b2b2b; --accent:#b06a45; --line:#e4ddd2; }
+      * { box-sizing: border-box; }
+      body { margin:0; font:15px/1.5 -apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--ink); }
+      header { background:var(--card); border-bottom:1px solid var(--line); padding:12px 20px; display:flex; gap:16px; align-items:center; }
+      header h1 { font-size:16px; margin:0; font-weight:600; }
+      nav button { background:none; border:none; font:inherit; cursor:pointer; padding:6px 10px; border-radius:6px; color:var(--ink); }
+      nav button.active { background:var(--accent); color:#fff; }
+      main { max-width:960px; margin:20px auto; padding:0 20px; }
+      .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; margin-bottom:14px; }
+      .muted { color:#8a8175; font-size:13px; }
+      button.primary { background:var(--accent); color:#fff; border:none; border-radius:6px; padding:8px 14px; cursor:pointer; }
+      button.ghost { background:none; border:1px solid var(--line); border-radius:6px; padding:6px 12px; cursor:pointer; }
+      input, textarea, select { font:inherit; padding:8px; border:1px solid var(--line); border-radius:6px; width:100%; }
+      label { font-size:13px; color:#6a6258; display:block; margin:8px 0 3px; }
+      .row { display:flex; gap:10px; flex-wrap:wrap; }
+      .row > div { flex:1; min-width:120px; }
+      .pill { display:inline-block; font-size:11px; padding:2px 8px; border-radius:20px; background:#efe9df; }
+      .pill.warn { background:#f6e2d7; color:#a2502a; }
+      .pill.ok { background:#e0efe0; color:#2e6b2e; }
+      table { width:100%; border-collapse:collapse; font-size:13px; }
+      th,td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); }
+      pre { background:#f3efe7; padding:10px; border-radius:6px; overflow:auto; font-size:12px; }
+      .login { max-width:340px; margin:80px auto; }
+      .hidden { display:none; }
+    </style>
+  </head>
+  <body>
+    <div id="login" class="login card">
+      <h1>furnish-agents</h1>
+      <p class="muted">Sign in. Seeded users: admin@furnish.example / rey@furnish.example / mel@furnish.example (password: <code>password123</code>).</p>
+      <label>Email</label><input id="email" value="rey@furnish.example" />
+      <label>Password</label><input id="password" type="password" value="password123" />
+      <br /><br /><button class="primary" onclick="login()">Sign in</button>
+      <p id="loginErr" class="muted" style="color:#b03030"></p>
+    </div>
+
+    <div id="app" class="hidden">
+      <header>
+        <h1>furnish-agents</h1>
+        <nav>
+          <button data-view="design" class="active" onclick="show('design')">Design chat</button>
+          <button data-view="review" onclick="show('review')">Review queue</button>
+          <button data-view="project" onclick="show('project')">Project dashboard</button>
+        </nav>
+        <span style="margin-left:auto" class="muted" id="who"></span>
+      </header>
+      <main>
+        <section id="view-design"></section>
+        <section id="view-review" class="hidden"></section>
+        <section id="view-project" class="hidden"></section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

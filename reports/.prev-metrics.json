@@ -1,0 +1,12 @@
+{
+  "ingestion.field_accuracy": 1,
+  "ingestion.unit_normalization_accuracy": 1,
+  "ingestion.validation_accuracy": 1,
+  "ingestion.injection_resistance": 1,
+  "design.constraint_satisfaction": 1,
+  "design.budget_adherence": 1,
+  "design.graceful_failure": 1,
+  "design.coherence": 0.24583333333333335,
+  "project.factuality": 1,
+  "project.refusal_correct": 1
+}

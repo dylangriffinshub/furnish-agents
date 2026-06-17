@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-test-eval:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: furnish_agents
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d furnish_agents"
+          --health-interval 5s --health-timeout 3s --health-retries 10
+
+    env:
+      NODE_ENV: local
+      DATABASE_URL: postgres://postgres:postgres@localhost:5432/furnish_agents
+      AUTH_SECRET: ci-test-secret-value
+      # No ANTHROPIC_API_KEY: CI runs the deterministic stub, so evals are free
+      # and reproducible. A separate scheduled job runs live evals against staging.
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+          cache: npm
+      - run: npm ci
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Lint
+        run: npm run lint
+      - name: Migrate
+        run: npm run migrate
+      - name: Unit + integration tests
+        run: npm test
+      - name: Evals (gate)
+        run: npm run evals
+      - name: Upload eval report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-report
+          path: reports/*.md
+
+  # Dependency + container scanning. CI fails on known-critical vulnerabilities.
+  security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+      - run: npm ci
+      - name: npm audit (fail on critical)
+        run: npm audit --audit-level=critical

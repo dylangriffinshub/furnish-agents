@@ -20,7 +20,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "evals": "node --import tsx src/evals/run.ts",
-    "smoke": "node --import tsx src/scripts/smoke.ts"
+    "smoke": "node --import tsx src/scripts/smoke.ts",
+    "screenshots": "node scripts/screenshots.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.68.0",
@@ -34,6 +35,7 @@
     "@types/node": "^22.10.2",
     "@types/pg": "^8.11.10",
     "eslint": "^9.17.0",
+    "playwright": "^1.61.1",
     "prettier": "^3.4.2",
     "tsx": "^4.19.2",
     "typescript": "^5.7.2",

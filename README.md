@@ -128,7 +128,7 @@ flowchart LR
   EXT --> NORM[Normalize<br/>units, currency, text]
   NORM --> VAL[Validate<br/>cross-field sanity]
   VAL --> DED[Dedupe<br/>pg_trgm + pgvector]
-  DED --> CONF{Confidence<br/>>= vendor threshold<br/>and not flagged?}
+  DED --> CONF{Confidence meets<br/>vendor threshold<br/>and not flagged?}
   CONF -->|yes| CAT[(Catalog<br/>product inserted)]
   CONF -->|no| REVQ[Human review queue]
   REVQ -->|approve| CAT
@@ -144,7 +144,7 @@ Hard constraints are enforced in SQL so the model never sees a product that viol
 sequenceDiagram
   participant U as User
   participant API as API
-  participant DB as Postgres (pgvector)
+  participant DB as Postgres pgvector
   participant LLM as LLM / stub
   U->>API: room, budget, dimensions, style
   API->>DB: SQL filter (dimensions, budget, stock, materials)
